@@ -115,9 +115,10 @@ public class InventoryDashboard {
         TableColumn<ProductPL, Double> sCol = new TableColumn<>("Sell Price"); sCol.setCellValueFactory(data -> new SimpleDoubleProperty(data.getValue().sellingPrice()).asObject());
         TableColumn<ProductPL, Integer> shelfCol = new TableColumn<>("Shelf"); shelfCol.setCellValueFactory(data -> new SimpleIntegerProperty(data.getValue().shelfQuantity()).asObject());
         TableColumn<ProductPL, Integer> wareCol = new TableColumn<>("Warehouse"); wareCol.setCellValueFactory(data -> new SimpleIntegerProperty(data.getValue().warehouseQuantity()).asObject());
+        TableColumn<ProductPL, Integer> minCol = new TableColumn<>("Min Qty"); minCol.setCellValueFactory(data -> new SimpleIntegerProperty(data.getValue().minQuantity()).asObject());
         TableColumn<ProductPL, String> aCol = new TableColumn<>("Aisle"); aCol.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().aisle()));
         TableColumn<ProductPL, Integer> pCol = new TableColumn<>("Position"); pCol.setCellValueFactory(data -> new SimpleIntegerProperty(data.getValue().position()).asObject());
-        productsTable.getColumns().addAll(List.of(bCol, nCol, sCol, shelfCol, wareCol, aCol, pCol));
+        productsTable.getColumns().addAll(List.of(bCol, nCol, sCol, shelfCol, wareCol, minCol, aCol, pCol));
         productsTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
 
         HBox qtyBox = new HBox(10);

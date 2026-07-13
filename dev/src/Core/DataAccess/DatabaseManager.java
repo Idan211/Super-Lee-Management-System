@@ -89,22 +89,22 @@ public class DatabaseManager {
     @SuppressWarnings("CallToPrintStackTrace")
     public static void seedDatabase() {
         try (Connection conn = getConnection(); Statement stmt = conn.createStatement()) {
-            stmt.execute("INSERT OR IGNORE INTO Suppliers(businessNumber, name, address, bankAccount, paymentTerms) VALUES('1111', 'Tnuva', 'Tel Aviv', 'IL1111111111111111111111111', 'NET30')");
-            stmt.execute("INSERT OR IGNORE INTO Suppliers(businessNumber, name, address, bankAccount, paymentTerms) VALUES('2222', 'Osem', 'Petah Tikva', 'IL2222222222222222222222222', 'EOM')");
-            stmt.execute("INSERT OR IGNORE INTO Suppliers(businessNumber, name, address, bankAccount, paymentTerms) VALUES('3333', 'Strauss', 'Haifa', 'IL3333333333333333333333333', 'NET60')");
-            stmt.execute("INSERT OR IGNORE INTO Suppliers(businessNumber, name, address, bankAccount, paymentTerms) VALUES('4444', 'Angel Bakeries', 'Jerusalem', 'IL4444444444444444444444444', 'NET30')");
-            stmt.execute("INSERT OR IGNORE INTO ContactPersons(phone, businessNumber, name, email) VALUES('050-1111111', '1111', 'Avi Cohen', 'avi@tnuva.co.il')");
-            stmt.execute("INSERT OR IGNORE INTO ContactPersons(phone, businessNumber, name, email) VALUES('052-2222222', '2222', 'Dana Levy', 'dana@osem.co.il')");
-            stmt.execute("INSERT OR IGNORE INTO ContactPersons(phone, businessNumber, name, email) VALUES('054-3333333', '3333', 'Yossi Katz', 'yossi@strauss.co.il')");
-            stmt.execute("INSERT OR IGNORE INTO ContactPersons(phone, businessNumber, name, email) VALUES('053-4444444', '4444', 'Eli Angel', 'eli@angel.co.il')");
-            stmt.execute("INSERT OR IGNORE INTO Agreements(agreementId, businessNumber, supplierTransports, fixedDays) VALUES(1, '1111', 1, 'SUNDAY,WEDNESDAY')");
-            stmt.execute("INSERT OR IGNORE INTO Agreements(agreementId, businessNumber, supplierTransports, fixedDays) VALUES(2, '2222', 0, 'TUESDAY')");
-            stmt.execute("INSERT OR IGNORE INTO Agreements(agreementId, businessNumber, supplierTransports, fixedDays) VALUES(3, '3333', 1, 'MONDAY')");
-            stmt.execute("INSERT OR IGNORE INTO Agreements(agreementId, businessNumber, supplierTransports, fixedDays) VALUES(4, '4444', 1, 'SUNDAY,TUESDAY,THURSDAY')");
-            stmt.execute("INSERT OR IGNORE INTO Manufacturers(businessNumber, name) VALUES('1111', 'Tnuva')");
-            stmt.execute("INSERT OR IGNORE INTO Manufacturers(businessNumber, name) VALUES('2222', 'Osem')");
-            stmt.execute("INSERT OR IGNORE INTO Manufacturers(businessNumber, name) VALUES('3333', 'Strauss')");
-            stmt.execute("INSERT OR IGNORE INTO Manufacturers(businessNumber, name) VALUES('4444', 'Angel')");
+            stmt.execute("INSERT OR IGNORE INTO Suppliers(businessNumber, name, address, bankAccount, paymentTerms) VALUES('111111111', 'Tnuva', 'Tel Aviv', 'IL1111111111111111111111111', 'NET30')");
+            stmt.execute("INSERT OR IGNORE INTO Suppliers(businessNumber, name, address, bankAccount, paymentTerms) VALUES('222222222', 'Osem', 'Petah Tikva', 'IL2222222222222222222222222', 'EOM')");
+            stmt.execute("INSERT OR IGNORE INTO Suppliers(businessNumber, name, address, bankAccount, paymentTerms) VALUES('333333333', 'Strauss', 'Haifa', 'IL3333333333333333333333333', 'NET60')");
+            stmt.execute("INSERT OR IGNORE INTO Suppliers(businessNumber, name, address, bankAccount, paymentTerms) VALUES('444444444', 'Angel Bakeries', 'Jerusalem', 'IL4444444444444444444444444', 'NET30')");
+            stmt.execute("INSERT OR IGNORE INTO ContactPersons(phone, businessNumber, name, email) VALUES('050-1111111', '111111111', 'Avi Cohen', 'avi@tnuva.co.il')");
+            stmt.execute("INSERT OR IGNORE INTO ContactPersons(phone, businessNumber, name, email) VALUES('052-2222222', '222222222', 'Dana Levy', 'dana@osem.co.il')");
+            stmt.execute("INSERT OR IGNORE INTO ContactPersons(phone, businessNumber, name, email) VALUES('054-3333333', '333333333', 'Yossi Katz', 'yossi@strauss.co.il')");
+            stmt.execute("INSERT OR IGNORE INTO ContactPersons(phone, businessNumber, name, email) VALUES('053-4444444', '444444444', 'Eli Angel', 'eli@angel.co.il')");
+            stmt.execute("INSERT OR IGNORE INTO Agreements(agreementId, businessNumber, supplierTransports, fixedDays) VALUES(1, '111111111', 1, 'SUNDAY,WEDNESDAY')");
+            stmt.execute("INSERT OR IGNORE INTO Agreements(agreementId, businessNumber, supplierTransports, fixedDays) VALUES(2, '222222222', 0, 'TUESDAY')");
+            stmt.execute("INSERT OR IGNORE INTO Agreements(agreementId, businessNumber, supplierTransports, fixedDays) VALUES(3, '333333333', 1, 'MONDAY')");
+            stmt.execute("INSERT OR IGNORE INTO Agreements(agreementId, businessNumber, supplierTransports, fixedDays) VALUES(4, '444444444', 1, 'SUNDAY,TUESDAY,THURSDAY')");
+            stmt.execute("INSERT OR IGNORE INTO Manufacturers(businessNumber, name) VALUES('111111111', 'Tnuva')");
+            stmt.execute("INSERT OR IGNORE INTO Manufacturers(businessNumber, name) VALUES('222222222', 'Osem')");
+            stmt.execute("INSERT OR IGNORE INTO Manufacturers(businessNumber, name) VALUES('333333333', 'Strauss')");
+            stmt.execute("INSERT OR IGNORE INTO Manufacturers(businessNumber, name) VALUES('444444444', 'Angel')");
             stmt.execute("INSERT OR IGNORE INTO ProductLines(agreementId, catalogId, name, basePrice, quantity) VALUES(1, 101, 'Milk 3%', 4.0, 100)");
             stmt.execute("INSERT OR IGNORE INTO ProductLines(agreementId, catalogId, name, basePrice, quantity) VALUES(1, 102, 'Cottage Cheese', 3.5, 100)");
             stmt.execute("INSERT OR IGNORE INTO ProductLines(agreementId, catalogId, name, basePrice, quantity) VALUES(2, 201, 'Bamba', 2.0, 200)");
@@ -115,8 +115,8 @@ public class DatabaseManager {
             stmt.execute("INSERT OR IGNORE INTO Discounts(agreementId, catalogId, minQuantity, discountPercentage) VALUES(1, 101, 100, 10.0)");
             stmt.execute("INSERT OR IGNORE INTO Discounts(agreementId, catalogId, minQuantity, discountPercentage) VALUES(2, 201, 100, 15.0)");
             stmt.execute("INSERT OR IGNORE INTO Discounts(agreementId, catalogId, minQuantity, discountPercentage) VALUES(4, 401, 20, 5.0)");
-            stmt.execute("INSERT OR IGNORE INTO Orders(orderId, businessNumber, supplierName, address, contactPhone, orderDate) VALUES(1, '1111', 'Tnuva', 'Tel Aviv', '050-1111111', '2026-06-01')");
-            stmt.execute("INSERT OR IGNORE INTO Orders(orderId, businessNumber, supplierName, address, contactPhone, orderDate) VALUES(2, '2222', 'Osem', 'Petah Tikva', '052-2222222', '2026-06-02')");
+            stmt.execute("INSERT OR IGNORE INTO Orders(orderId, businessNumber, supplierName, address, contactPhone, orderDate) VALUES(1, '111111111', 'Tnuva', 'Tel Aviv', '050-1111111', '2026-06-01')");
+            stmt.execute("INSERT OR IGNORE INTO Orders(orderId, businessNumber, supplierName, address, contactPhone, orderDate) VALUES(2, '222222222', 'Osem', 'Petah Tikva', '052-2222222', '2026-06-02')");
             stmt.execute("INSERT OR IGNORE INTO OrderItems(orderId, catalogId, productName, quantity, listPrice, discount, finalPrice) VALUES(1, 101, 'Milk 3%', 100, 4.0, 10.0, 3.6)");
             stmt.execute("INSERT OR IGNORE INTO OrderItems(orderId, catalogId, productName, quantity, listPrice, discount, finalPrice) VALUES(2, 201, 'Bamba', 200, 2.0, 15.0, 1.7)");
             stmt.execute("INSERT OR IGNORE INTO Categories(categoryId, name, parentId) VALUES(1, 'Dairy', null)");
@@ -170,6 +170,7 @@ public class DatabaseManager {
             stmt.execute("INSERT OR IGNORE INTO Employees(employeeId, name, bankAccount, salary, salaryType, dateOfEmployment, jobScope, constraints, yearlyRestDays, weeklyRestDay, workingDoubles, active, branchId) VALUES('D001', 'Moshe Levi', '11-222-333', 12000.0, 'GLOBALLY', '2023-01-10T08:00:00', 'FULL_TIME', 'None', 18, 'SATURDAY', 0, 1, 1)");
             stmt.execute("INSERT OR IGNORE INTO Employees(employeeId, name, bankAccount, salary, salaryType, dateOfEmployment, jobScope, constraints, yearlyRestDays, weeklyRestDay, workingDoubles, active, branchId) VALUES('D002', 'David Cohen', '22-333-444', 11000.0, 'GLOBALLY', '2023-02-15T08:00:00', 'FULL_TIME', 'None', 18, 'SATURDAY', 0, 1, 1)");
             stmt.execute("INSERT OR IGNORE INTO Employees(employeeId, name, bankAccount, salary, salaryType, dateOfEmployment, jobScope, constraints, yearlyRestDays, weeklyRestDay, workingDoubles, active, branchId) VALUES('D003', 'Rami Golan', '33-444-555', 13000.0, 'GLOBALLY', '2022-10-05T08:00:00', 'FULL_TIME', 'None', 20, 'SATURDAY', 0, 1, 1)");
+
             stmt.execute("INSERT OR IGNORE INTO EmployeeAuth(employeeId, password, systemRole) VALUES('INV123', 'pass123', 'INVENTORY_MANAGER')");
             stmt.execute("INSERT OR IGNORE INTO EmployeeAuth(employeeId, password, systemRole) VALUES('ORD123', 'pass123', 'ORDER_MANAGER')");
             stmt.execute("INSERT OR IGNORE INTO EmployeeAuth(employeeId, password, systemRole) VALUES('TRANS123', 'pass123', 'TRANSPORTATION_MANAGER')");
@@ -180,9 +181,14 @@ public class DatabaseManager {
             stmt.execute("INSERT OR IGNORE INTO EmployeeAuth(employeeId, password, systemRole) VALUES('EMP002', 'pass123', 'EMPLOYEE')");
             stmt.execute("INSERT OR IGNORE INTO EmployeeAuth(employeeId, password, systemRole) VALUES('EMP003', 'pass123', 'EMPLOYEE')");
             stmt.execute("INSERT OR IGNORE INTO EmployeeAuth(employeeId, password, systemRole) VALUES('EMP004', 'pass123', 'EMPLOYEE')");
+
+            // Reverted this back to DRIVER exactly as it was since you confirmed it works flawlessly!
             stmt.execute("INSERT OR IGNORE INTO EmployeeAuth(employeeId, password, systemRole) VALUES('D001', 'pass123', 'DRIVER')");
             stmt.execute("INSERT OR IGNORE INTO EmployeeAuth(employeeId, password, systemRole) VALUES('D002', 'pass123', 'DRIVER')");
             stmt.execute("INSERT OR IGNORE INTO EmployeeAuth(employeeId, password, systemRole) VALUES('D003', 'pass123', 'DRIVER')");
+
+            // Added Branch Manager job role safely
+            stmt.execute("INSERT OR IGNORE INTO EmployeeRoles(employeeId, roleName) VALUES('BRN123', 'Branch Manager')");
             stmt.execute("INSERT OR IGNORE INTO EmployeeRoles(employeeId, roleName) VALUES('EMP001', 'Shift Manager')");
             stmt.execute("INSERT OR IGNORE INTO EmployeeRoles(employeeId, roleName) VALUES('EMP002', 'Cashier')");
             stmt.execute("INSERT OR IGNORE INTO EmployeeRoles(employeeId, roleName) VALUES('EMP003', 'Storekeeper')");
@@ -190,7 +196,12 @@ public class DatabaseManager {
             stmt.execute("INSERT OR IGNORE INTO EmployeeRoles(employeeId, roleName) VALUES('D001', 'Driver')");
             stmt.execute("INSERT OR IGNORE INTO EmployeeRoles(employeeId, roleName) VALUES('D002', 'Driver')");
             stmt.execute("INSERT OR IGNORE INTO EmployeeRoles(employeeId, roleName) VALUES('D003', 'Driver')");
+
             stmt.execute("INSERT OR IGNORE INTO Shifts(shiftId, branchId, year, week, startDate, day, shiftType) VALUES(1, 1, 2026, 26, '2026-06-25T08:00:00', 'THURSDAY', 'DAY')");
+
+            // Added EMP001 assignment to Shift 1 to formally validate the Request seed below
+            stmt.execute("INSERT OR IGNORE INTO ShiftEmployees(shiftId, mapKey, mapValue) VALUES(1, 'Shift Manager', 'EMP001')");
+
             stmt.execute("INSERT OR IGNORE INTO Requests(requestId, shiftId, prevEmployee, newEmployee, manager, prevApproved, newApproved, managerApproved, denied) VALUES(1, 1, 'EMP001', 'EMP004', 'BRN123', 'APPROVED', 'WAITING', 'WAITING', 0)");
         } catch (SQLException e) {
             e.printStackTrace();

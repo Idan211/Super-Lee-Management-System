@@ -26,6 +26,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
 import org.jetbrains.annotations.NotNull;
+import java.time.temporal.IsoFields;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -130,10 +131,10 @@ public class EmployeesDashboard {
         TextField availBranchField = new TextField("1");
         availBranchField.setMaxWidth(55);
         availBranchField.setPromptText("Branch");
-        TextField availYearField = new TextField("2026");
+        TextField availYearField = new TextField(String.valueOf(LocalDate.now().getYear()));
         availYearField.setMaxWidth(60);
         availYearField.setPromptText("Year");
-        TextField availWeekField = new TextField("27");
+        TextField availWeekField = new TextField(String.valueOf(LocalDate.now().get(IsoFields.WEEK_OF_WEEK_BASED_YEAR) + 1));
         availWeekField.setMaxWidth(55);
         availWeekField.setPromptText("Week");
 
@@ -293,7 +294,7 @@ public class EmployeesDashboard {
             try {
                 String myId = SessionManager.getInstance().getLoggedInUserId();
                 RequestDL req = new RequestDL(0,
-                        new ShiftDL(Integer.parseInt(shiftIdField.getText()), 1, 2026, 26,
+                        new ShiftDL(Integer.parseInt(shiftIdField.getText()), 1, LocalDate.now().getYear(), LocalDate.now().get(IsoFields.WEEK_OF_WEEK_BASED_YEAR),
                                 LocalDateTime.now(), WeekDay.SUNDAY, ShiftType.DAY,
                                 new HashMap<>(), new HashMap<>()),
                         myId, newEmpIdField.getText(), "", "WAITING", "WAITING", "WAITING", false);
@@ -332,9 +333,9 @@ public class EmployeesDashboard {
         loadBox.setAlignment(Pos.CENTER_LEFT);
         TextField branchIdField = new TextField("1");
         branchIdField.setMaxWidth(60);
-        TextField yearField = new TextField("2026");
+        TextField yearField = new TextField(String.valueOf(LocalDate.now().getYear()));
         yearField.setMaxWidth(60);
-        TextField weekField = new TextField("26");
+        TextField weekField = new TextField(String.valueOf(LocalDate.now().get(IsoFields.WEEK_OF_WEEK_BASED_YEAR)));
         weekField.setMaxWidth(60);
         Button loadShiftsBtn = new Button("Load Branch Shifts");
         loadShiftsBtn.setOnAction(ignore -> {
@@ -361,9 +362,9 @@ public class EmployeesDashboard {
         dlNote.setStyle("-fx-text-fill: #7f8c8d; -fx-font-size: 11px;");
         HBox dlControls = new HBox(10);
         dlControls.setAlignment(Pos.CENTER_LEFT);
-        TextField dYearField = new TextField("2026");
+        TextField dYearField = new TextField(String.valueOf(LocalDate.now().getYear()));
         dYearField.setMaxWidth(60);
-        TextField dWeekField = new TextField("27");
+        TextField dWeekField = new TextField(String.valueOf(LocalDate.now().get(IsoFields.WEEK_OF_WEEK_BASED_YEAR) + 1));
         dWeekField.setMaxWidth(55);
         DatePicker deadlinePicker = new DatePicker();
         Button setDeadlineBtn = new Button("Set Deadline");
